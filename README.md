@@ -36,6 +36,10 @@ Anyone who has the share link can see the diagram, whatever your Notion permissi
 
 Developer setup is in [CONTRIBUTING.md](CONTRIBUTING.md). We currently do not accept pull requests from outside the team; please open an issue instead.
 
+## Sponsor
+
+We keep Camunda Diagram Notion Embed open source and maintain it between client projects. If it keeps stale screenshots out of your process docs, we'd appreciate it if you give it a star on GitHub or [sponsor it](https://github.com/sponsors/Miragon).
+
 ## Credits
 
 Inspired by [drawio-notion-embed](https://github.com/ivankahl/drawio-notion-embed) by Ivan Kahl.
