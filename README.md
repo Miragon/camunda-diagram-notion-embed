@@ -3,7 +3,7 @@
 [![Open the tool](https://img.shields.io/badge/Web_app-Open_the_tool-00e676?style=for-the-badge)](https://miragon-camunda-diagram-notion-embed.netlify.app)
 [![License: MIT](https://img.shields.io/github/license/Miragon/camunda-diagram-notion-embed?style=for-the-badge)](LICENSE)
 
-![A Notion page titled "My process model" with a live BPMN diagram from Camunda Web Modeler embedded in it, with zoom controls below the diagram](images/example-notion-embed.png)
+![A Notion page titled "My process model" with a live BPMN diagram from Camunda Web Modeler embedded in it, with zoom controls below the diagram](site/images/example-notion-embed.png)
 
 **Show your Camunda Web Modeler diagrams live in Notion, not as screenshots.**
 

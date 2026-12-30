@@ -10,15 +10,17 @@ If you've found a bug or have an idea, please [open an issue](https://github.com
 
 ## Project layout
 
-- `index.html` — the page markup.
-- `styles.css` — the page design.
-- `main.js` — the entry point: shows the embed when the page has a `?u=` parameter, the form otherwise.
-- `share-url.js` — `ShareUrl`: validates a Camunda share URL and turns it into the embed URL.
-- `notion-embed-link.js` — `NotionEmbedLink`: builds the `?u=` link for Notion and reads it back.
-- `https-url.js` — `HttpsUrl` and `InvalidUrlError`: accepts only `https://` URLs.
-- `share-form.js` — `ShareForm`: input, **Generate**, **Copy** and error messages.
-- `embed-view.js` — `EmbedView`: renders the embed in a full-screen iframe.
-- `images/` — assets.
+`site/` holds the page, and nothing else in this repository goes online.
+
+- `site/index.html` — the page markup.
+- `site/styles.css` — the page design.
+- `site/main.js` — the entry point: shows the embed when the page has a `?u=` parameter, the form otherwise.
+- `site/share-url.js` — `ShareUrl`: validates a Camunda share URL and turns it into the embed URL.
+- `site/notion-embed-link.js` — `NotionEmbedLink`: builds the `?u=` link for Notion and reads it back.
+- `site/https-url.js` — `HttpsUrl` and `InvalidUrlError`: accepts only `https://` URLs.
+- `site/share-form.js` — `ShareForm`: input, **Generate**, **Copy** and error messages.
+- `site/embed-view.js` — `EmbedView`: renders the embed in a full-screen iframe.
+- `site/images/` — assets.
 
 There is no build step, no framework, and no dependencies.
 
@@ -33,7 +35,7 @@ There is no build step, no framework, and no dependencies.
 ```bash
 git clone https://github.com/Miragon/camunda-diagram-notion-embed.git
 cd camunda-diagram-notion-embed
-python3 -m http.server 8000   # then open http://localhost:8000
+python3 -m http.server 8000 --directory site   # then open http://localhost:8000
 ```
 
 Any static file server works. Opening `index.html` straight from disk does not, because browsers block ES modules on `file://`.
@@ -66,8 +68,8 @@ docs: clarify how-to-use steps
 
 ## Deployment
 
-The site is hosted on Netlify. There is no build step — Netlify serves the repository root as
-configured in `netlify.toml`. To self-host, serve the repository root from any static host. Once the repo is connected in Netlify, every push to `main` deploys
+The site is hosted on Netlify. There is no build step — Netlify serves the `site/` folder as
+configured in `netlify.toml`. To self-host, serve the `site/` folder from any static host. Once the repo is connected in Netlify, every push to `main` deploys
 automatically, and each pull request gets its own preview URL.
 
 ## Code of Conduct
