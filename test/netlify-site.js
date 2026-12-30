@@ -7,6 +7,10 @@ export class NetlifySite {
 
   #config = parse(readFileSync(resolve(NetlifySite.#REPOSITORY, "netlify.toml"), "utf8"));
 
+  get headers() {
+    return this.#config.headers.find((rule) => rule.for === "/*").values;
+  }
+
   fileFor(pathname) {
     return resolve(NetlifySite.#REPOSITORY, this.#config.build.publish, pathname.slice(1) || "index.html");
   }

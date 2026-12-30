@@ -13,7 +13,7 @@ export class OfflineWeb {
   #answer(route) {
     const url = new URL(route.request().url());
     if (url.origin === new URL(OfflineWeb.PAGE_URL).origin) {
-      return route.fulfill({ path: this.#site.fileFor(url.pathname) });
+      return route.fulfill({ path: this.#site.fileFor(url.pathname), headers: this.#site.headers });
     }
     return route.fulfill({ contentType: "text/html", body: OfflineWeb.FOREIGN_CONTENT });
   }

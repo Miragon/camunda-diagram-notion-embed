@@ -4,3 +4,11 @@
 [build]
   publish = "site"
   command = ""
+
+# Second layer behind the host check in site/camunda-url.js: frame-src lists the same hosts.
+# Camunda redirects its older hosts to hub.camunda.io, and the browser checks every step.
+# No frame-ancestors and no X-Frame-Options: Notion has to be able to embed this page.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src https://hub.camunda.io https://modeler.camunda.io https://modeler.cloud.camunda.io; base-uri 'none'; form-action 'none'"
