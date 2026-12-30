@@ -25,3 +25,19 @@ test("refuses an address without https://", () => {
   const link = new NotionEmbedLink(new URL(`${PAGE_URL}?u=javascript:alert(1)`));
   assert.throws(() => link.requestedEmbedUrl, new InvalidUrlError("This embed link isn't a valid https:// URL."));
 });
+
+test("refuses the address of a foreign site", () => {
+  const link = new NotionEmbedLink(new URL(`${PAGE_URL}?u=https://foreign.example/embed/1`));
+  assert.throws(() => link.requestedEmbedUrl, {
+    constructor: InvalidUrlError,
+    message: /^Only diagrams from Camunda 8 SaaS can be embedded/,
+  });
+});
+
+test("refuses a Camunda page that is not an embed link", () => {
+  const link = new NotionEmbedLink(new URL(`${PAGE_URL}?u=${EMBED_URL.replace("embed", "share")}`));
+  assert.throws(() => link.requestedEmbedUrl, {
+    constructor: InvalidUrlError,
+    message: /^This is not a Camunda embed link\./,
+  });
+});
