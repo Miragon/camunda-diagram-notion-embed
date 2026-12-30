@@ -18,6 +18,7 @@ If you've found a bug or have an idea, please [open an issue](https://github.com
 - `site/embed-page.js` — `EmbedPage`: shows the embed when the page has a `?u=` parameter, the form otherwise.
 - `site/share-url.js` — `ShareUrl`: validates a Camunda share URL and turns it into the embed URL.
 - `site/notion-embed-link.js` — `NotionEmbedLink`: builds the `?u=` link for Notion and reads it back.
+- `site/camunda-url.js` — `CamundaUrl`: accepts only links on the Camunda hosts it lists, and knows which are share or embed links.
 - `site/https-url.js` — `HttpsUrl`: accepts only `https://` URLs.
 - `site/invalid-url-error.js` — `InvalidUrlError`: a refused address, with the message for the user.
 - `site/share-form.js` — `ShareForm`: input, **Generate**, **Copy** and error messages.
@@ -33,7 +34,7 @@ The page has no build step, no framework, and no runtime dependencies. The npm p
 
 - The page takes a Camunda Web Modeler **share** URL and rewrites its `share` path segment to `embed` to get Camunda's embeddable view.
 - It wraps that as `…/?u=<encoded-embed-url>`, the URL users paste into Notion.
-- Opened with `?u=`, the page renders the embed URL in a full-screen `<iframe>`, which is what Notion's embed block loads. Only `https://` URLs are rendered.
+- Opened with `?u=`, the page renders the embed URL in a full-screen `<iframe>`, which is what Notion's embed block loads. Only embed links on the hosts in `CamundaUrl.HOSTS` are rendered; the same check applies when a link is created.
 
 ## Local setup
 

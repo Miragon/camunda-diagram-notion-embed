@@ -17,6 +17,7 @@ Notion cannot embed a Camunda diagram on its own, so process docs end up with sc
 
 - **Always current.** Edits in the modeler show up the next time the Notion page opens, as long as the share link exists.
 - **Zoom and pan.** Readers explore the diagram right in the page.
+- **Only Camunda.** The page shows diagrams from Camunda 8 SaaS and refuses every other address.
 - **Nothing to install.** Readers need no Camunda account, and the tool stores nothing.
 
 ## Get started
@@ -24,6 +25,8 @@ Notion cannot embed a Camunda diagram on its own, so process docs end up with sc
 1. In Camunda Web Modeler, open your diagram, choose **Share** from the menu in the top right, click **Create link**, then **Copy**, not **Embed** ([Camunda docs](https://docs.camunda.io/docs/components/modeler/web-modeler/collaboration/)).
 2. Open [the tool](https://miragon-camunda-diagram-notion-embed.netlify.app), paste the link, click **Generate**, then **Copy**.
 3. In Notion, type `/embed`, paste the copied URL and click **Embed link**: the diagram appears in your page.
+
+It works with share links from `hub.camunda.io` and the earlier addresses `modeler.camunda.io` and `modeler.cloud.camunda.io`. Links from Cawemo or a self-managed Web Modeler are refused.
 
 Anyone who has the share link can see the diagram, whatever your Notion permissions are. Check the link in a private browser window first: if Camunda asks you to sign in, the embed stays empty.
 

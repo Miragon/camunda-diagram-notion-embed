@@ -29,3 +29,10 @@ test("refuses a Camunda page that is not a share link", () => {
     message: /^This is not a share link\./,
   });
 });
+
+test("refuses a share link of a foreign site", () => {
+  assert.throws(() => new ShareUrl(`https://foreign.example/share/${DIAGRAM_ID}`), {
+    constructor: InvalidUrlError,
+    message: /^Only diagrams from Camunda 8 SaaS can be embedded/,
+  });
+});

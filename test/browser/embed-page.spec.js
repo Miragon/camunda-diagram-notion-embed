@@ -29,6 +29,14 @@ test("a refused embed address shows the message and leaves the iframe empty", as
   await expect(page.locator("iframe")).toHaveAttribute("src", "");
 });
 
+test("the address of a foreign site shows the message and leaves the iframe empty", async ({ page }) => {
+  await page.goto(`${OfflineWeb.PAGE_URL}?u=https://foreign.example/embed/${DIAGRAM_ID}`);
+
+  await expect(page.getByRole("alert")).toContainText("Only diagrams from Camunda 8 SaaS can be embedded");
+  await expect(page.locator("iframe")).toBeHidden();
+  await expect(page.locator("iframe")).toHaveAttribute("src", "");
+});
+
 test("a refused share link shows the message and no result", async ({ page }) => {
   await page.goto(OfflineWeb.PAGE_URL);
   await page.getByLabel("Paste your share URL").fill("https://modeler.camunda.io/diagrams/1");

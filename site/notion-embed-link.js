@@ -1,4 +1,5 @@
-import { HttpsUrl } from "./https-url.js";
+import { CamundaUrl } from "./camunda-url.js";
+import { InvalidUrlError } from "./invalid-url-error.js";
 
 export class NotionEmbedLink {
   static #EMBED_URL_PARAM = "u";
@@ -20,8 +21,11 @@ export class NotionEmbedLink {
   }
 
   get requestedEmbedUrl() {
-    const embedUrl = this.#searchParams().get(NotionEmbedLink.#EMBED_URL_PARAM);
-    return HttpsUrl.parse(embedUrl, "This embed link isn't a valid https:// URL.").href;
+    const value = this.#searchParams().get(NotionEmbedLink.#EMBED_URL_PARAM);
+    const url = new CamundaUrl(value, "This embed link isn't a valid https:// URL.");
+    if (!url.isEmbedLink)
+      throw new InvalidUrlError("This is not a Camunda embed link. Paste your share URL to create a new one.");
+    return url.toEmbedUrl();
   }
 
   #searchParams() {
