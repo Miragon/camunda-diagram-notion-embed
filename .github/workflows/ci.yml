@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, emaarco/ci-red-proof]
   pull_request:
 
 permissions:
