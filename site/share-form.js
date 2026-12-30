@@ -1,4 +1,4 @@
-import { InvalidUrlError } from "./https-url.js";
+import { InvalidUrlError } from "./invalid-url-error.js";
 import { ShareUrl } from "./share-url.js";
 
 export class ShareForm {

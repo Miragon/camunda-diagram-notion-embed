@@ -1,4 +1,5 @@
-import { HttpsUrl, InvalidUrlError } from "./https-url.js";
+import { HttpsUrl } from "./https-url.js";
+import { InvalidUrlError } from "./invalid-url-error.js";
 
 export class ShareUrl {
   static #SHARE_SEGMENT = "share";
