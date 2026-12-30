@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["import", "oxc", "unicorn"],
+  "jsPlugins": ["./tools/oxlint/architecture-plugin.js"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "builtin": true,
+    "es2024": true
+  },
+  "rules": {
+    "architecture/no-top-level-functions": "error",
+    "import/no-cycle": "error",
+    "max-classes-per-file": ["error", 1],
+    "no-undef": "error"
+  },
+  "overrides": [
+    {
+      "files": ["site/**"],
+      "env": { "browser": true }
+    },
+    {
+      "files": ["test/**", "tools/**", "playwright.config.js"],
+      "env": { "node": true }
+    }
+  ]
+}

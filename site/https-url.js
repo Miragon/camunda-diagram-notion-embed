@@ -1,4 +1,4 @@
-export class InvalidUrlError extends Error {}
+import { InvalidUrlError } from "./invalid-url-error.js";
 
 export class HttpsUrl {
   static parse(value, errorMessage) {

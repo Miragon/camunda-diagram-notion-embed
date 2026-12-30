@@ -1,6 +1,6 @@
 name: Feature Request
 description: Suggest a new feature or enhancement for camunda-diagram-notion-embed
-title: '[Feat]: '
+title: "[Feat]: "
 labels:
   - enhancement
 body:
