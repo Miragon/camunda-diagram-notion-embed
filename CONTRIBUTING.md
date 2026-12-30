@@ -35,6 +35,7 @@ The page has no build step, no framework, and no runtime dependencies. The npm p
 - The page takes a Camunda Web Modeler **share** URL and rewrites its `share` path segment to `embed` to get Camunda's embeddable view.
 - It wraps that as `…/?u=<encoded-embed-url>`, the URL users paste into Notion.
 - Opened with `?u=`, the page renders the embed URL in a full-screen `<iframe>`, which is what Notion's embed block loads. Only embed links on the hosts in `CamundaUrl.HOSTS` are rendered; the same check applies when a link is created.
+- As a second layer, `netlify.toml` sends a Content-Security-Policy whose `frame-src` lists the same hosts. Change both lists together; a test compares them.
 
 ## Local setup
 
@@ -83,7 +84,7 @@ docs: clarify how-to-use steps
 ## Deployment
 
 The site is hosted on Netlify. There is no build step: Netlify serves the `site/` folder as
-configured in `netlify.toml`. To self-host, serve the `site/` folder from any static host. Once the repo is connected in Netlify, every push to `main` deploys
+configured in `netlify.toml`. To self-host, serve the `site/` folder from any static host and send the same `Content-Security-Policy` header. Once the repo is connected in Netlify, every push to `main` deploys
 automatically, and each pull request gets its own preview URL.
 
 ## Code of Conduct
